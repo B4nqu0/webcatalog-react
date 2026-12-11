@@ -1,0 +1,38 @@
+/* ============ 1. Токени ============ */
+:root {
+    /* Кольори */
+    --c-text: #24243a;
+    --c-muted: #66667a;
+    --c-accent: #6c4ce3;
+    --c-accent-dark: #4b32ad;
+    --c-bg: #f5f4fa;
+    --c-surface: #ffffff;
+    --c-border: #dcd9e8;
+
+    /* Відступи */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 2rem;
+
+    /* Радіуси */
+    --radius-card: 0.75rem;
+    --radius-pill: 999px;
+
+    /* Тіні */
+    --shadow-card: 0 2px 8px rgb(36 36 58 / 8%);
+    --shadow-hover: 0 8px 20px rgb(36 36 58 / 16%);
+}
+
+/* Темна тема */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --c-text: #f1f0f7;
+        --c-muted: #b7b4c9;
+        --c-accent: #b5a4ff;
+        --c-accent-dark: #9b83ff;
+        --c-bg: #171621;
+        --c-surface: #242332;
+        --c-border: #454258;
+    }
+}

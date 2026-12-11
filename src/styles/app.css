@@ -1,0 +1,425 @@
+/* ============ 2. Скидання ============ */
+*,
+*::before, /*Псевдоелементи які додавються перед вмістом елемента*/
+*::after { /*псевдоелементи які додавються після вмісту елемента*/
+    box-sizing: border-box;
+}
+
+body {
+    /*margin зовнішній відступ елемента padding внутрішній відступ елемента*/
+    margin: 0;
+    padding: 0;
+    display: flex; /*перетворює body на Flex-контейнер все в одному рядку*/
+    flex-direction: column; /*основні блоки вертикально*/
+    min-height: 100vh; /*мінімальна висота сторінки на всю висоту браузера*/ 
+}
+
+main {
+    width: 100%;
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+    flex: 1; /*відсуває наступні елементи донизу*/
+}
+
+/* ============ 3. Базові елементи ============ */
+/* Основний текст і фон сторінки */
+body {
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--c-text);
+    background-color: var(--c-bg);
+}
+
+/* Заголовки сторінки */
+h1, h2, h3 {
+    line-height: 1.2;
+    margin-top: var(--space-lg);
+    margin-bottom: var(--space-sm);
+}
+
+/* Головний заголовок адаптується до розміру екрана */
+h1 {
+    font-size: clamp(2rem, 4vw, 3rem); /*Робить h1 адаптивним але не стає меншим за 2rem і більшим за 3rem*/
+}
+
+/* Заголовки другого та третього рівнів */
+h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+h3 {
+    font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+}
+
+/* Абзаци та списки */
+p,
+ul,
+ol,
+dl {
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+}
+
+/* Посилання */
+a {
+    color: var(--c-accent);
+    transition: color 0.2s;
+}
+
+a:hover { /*Змінює колір посилання коли наводять мишку*/
+    color: var(--c-accent-dark);
+}
+
+a:focus-visible { /*Показує видиму рамку коли вибране клавіатурою*/
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+}
+
+/* Поля введення та список вибору */
+input,
+select,
+textarea {
+    padding: var(--space-sm);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-card);
+    font: inherit; /*Використовуємо той самий шрифт*/
+    color: var(--c-text);
+    background-color: var(--c-surface);
+}
+
+/* Помітний стан фокуса */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+}
+
+/* Виділення обов'язкових полів із некоректними даними */
+input:required:invalid,
+select:required:invalid,
+textarea:required:invalid {
+    border-color: var(--c-accent-dark);
+}
+
+/* Таблиця */
+table {
+    border-collapse: collapse; /*Обєднує сусідні межі таблиці щоб вони не виглядали подвійними*/
+}
+
+/* Межі таблиці та її комірок */
+table,
+th,
+td {
+    border: 1px solid var(--c-border);
+}
+
+/* Відступи всередині комірок */
+th,
+td {
+    padding: var(--space-sm);
+}
+
+/* Виділення рядка заголовків */
+thead {
+    background-color: var(--c-accent);
+    color: var(--c-surface);
+}
+
+/* ============ 4. Компоненти ============ */
+/* Картка дистрибутива */
+article {
+    background-color: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-card);
+    padding: var(--space-md);
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.2s;
+}
+
+/* Ефект при наведенні на картку */
+article:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+/* Шапка сайту */
+header {
+    background-color: var(--c-surface);
+    border-bottom: 1px solid var(--c-border);
+    padding: var(--space-md);
+}
+
+/* Заголовок у шапці */
+header h2 {
+    margin-top: 0;
+}
+
+/* Шапка сайту */
+.site-header {
+    display: flex; /*назва сайту й навігація в одному рядку*/
+    justify-content: space-between; /*назва залишається ліворуч меню праворуч*/
+    align-items: center; /*вирівання по вертикалі*/
+    flex-wrap: wrap; /*меню перейде на наступний рядок якщо нема місця*/
+    gap: var(--space-md); /*відстань між елементами*/
+
+    position: sticky; /*шапка прилипає до верхньої частини сторінки під час прокручування*/
+    top: 0; /*відстань від верхнього краю браузера*/
+    z-index: 10; /*шапка відображатиметься поверх карток та іншого вмісту*/
+}
+
+/* Розміщення карток у ряд */
+.cards { /*секція grid*/
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: var(--space-md); /*відстань між картками*/
+}
+
+/* Заголовок секції займає весь рядок */
+.cards h2 {
+        grid-column: 1 / -1; /*залишає заголовок на окремому рядку*/
+}
+
+/* Розмір і висота карток */
+.cards article {
+    display: flex;
+    flex-direction: column; /*розташовує вміст картки вертикально*/
+    flex: 1 1 280px; /*початкова ширина картки*/
+    min-width: 0; /*вміст стискається щоб не створювати горизонтальне прокручування*/
+}
+
+/* Посилання розташовується внизу картки */
+.cards article p:last-child {
+    margin-top: auto;
+}
+
+/* Вигляд каталогу списком */
+.cards--list article {
+    display: flex;
+    flex-direction: row; /*елементи всередині картки горизонтально*/
+    flex: 1 1 100%; /*кожна картка займає окремий рядок*/
+    align-items: center; /*вирівнює вміст по вертикалі*/
+    flex-wrap: wrap; /*дозволяє вмісту переноситися*/
+}
+
+/* Оформлення виділеної картки */
+.featured {
+    border: 2px solid var(--c-accent); /*додає картці акцентну межу*/
+    grid-column: span 2; /*розтягнення картки на дві колонки*/
+}
+
+@media (max-width: 48rem) {
+    .featured {
+        grid-column: auto; /*на вузьких екранах повертає звичайне розташування (картка не ламаиме сітку)*/
+    }
+}
+
+/* Панель дій */
+.toolbar {
+    display: flex; /*елементи панелі в ряд*/
+    flex-wrap: wrap; /*переносить елементи на вузьких екранах*/
+    align-items: center; /*вирівнює елементи по вертикалі*/
+    align-content: flex-start; /*притисне елементи панелі до початку колонки*/
+    gap: var(--space-sm); /*задає проміжки між елементами*/
+    flex: 0 0 100%; /*Задає панелі ширину 100% від доступного простору*/
+}
+
+/* Поле пошуку займає вільний простір */
+.toolbar input {
+    flex: 1 1 200px; /*дозволяє полю пошуку займати вільний простір*/
+    min-width: 0; /*дозволяє полю зменшуватися*/
+}
+
+/* Однакова висота елементів панелі */
+.toolbar input,
+.toolbar select,
+.toolbar button {
+    min-height: 2.5rem; /*мінімальна висота елементів*/
+}
+
+/* Медіа-блок */
+.media {
+    display: flex; /*розташовання зображення й опис поруч*/
+    gap: var(--space-md); /*відстань між ними*/
+}
+
+/* Зображення */
+.media-img {
+    width: 100px; /*задає фіксовану ширину зображення*/
+    height: auto; 
+    flex-shrink: 0; /*не дозволяє зображенню стискатися*/
+}
+
+/* Текстова частина */
+.media-body {
+    flex: 1; /*текст займає весь вільний простір*/
+    min-width: 0; /*дозволяє текстовій частині стискатися*/
+}
+
+/* Довгий текст не виходить за межі блоку */
+.media-body p {
+    overflow-wrap: anywhere; /*дозволяє переносити дуже довгі слова*/
+}
+
+/* Список навігації */
+nav ul {
+    display: flex; /*Розмістить пункти меню в один ряд а не один під одним*/
+    flex-wrap: wrap; /*Дозволить пунктам переноситися на наступний рядок*/
+    gap: var(--space-md); /*Відстань між пунктами меню*/
+    list-style: none; /*Прибирає маркери списку*/
+    padding: 0; /*Прибирає внутрішні відступи списку*/
+    margin: 0; /*Прибирає зовнішні відступи списку*/
+}
+
+/* Оформлені посилання */
+nav a {
+    text-decoration: none; /*Прибирає підкреслення*/
+    font-weight: bold; /*fat fatty  fat*/
+    transition: color 0.2s; /*Плавна зміна кольору*/
+}
+
+/* Помітний активний стан */
+nav a:hover, /*Посилання змінить колір коли наводиться курсор*/
+nav a:active { /*Посилання змінює колір поки натискаєш на нього*/
+    color: var(--c-accent-dark);
+}
+
+/* Кнопка форми */
+button {
+    background-color: var(--c-accent);
+    color: var(--c-surface);
+    border: none;
+    border-radius: var(--radius-card);
+    padding: var(--space-sm) var(--space-md);
+    cursor: pointer; /*Курсор у вигляді руки при наведенні*/
+    transition: background-color 0.2s;
+}
+
+/* Наведення на кнопку */
+button:hover { /*змінює фон при наведенні*/
+    background-color: var(--c-accent-dark);
+}
+
+/* Стан кнопки під час натискання */
+button:active {
+    background-color: var(--c-accent-dark);
+}
+
+/* Стан посилання під час натискання */
+a:active {
+    color: var(--c-accent-dark);
+}
+
+/* Фокус кнопки з клавіатури */
+button:focus-visible { /*показує рамку коли кнопку вибрано клавіатурою*/
+    outline: 2px solid var(--c-accent-dark);
+    outline-offset: 3px;
+}
+
+/* Неактивна кнопка */
+button:disabled { /*робить неактивну кнопку бліднішою та змінює курсор*/
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Теги дистрибутива */
+article ul {
+    display: flex; /*Розміщує теги в ряд*/
+    flex-wrap: wrap; /*Дозволяє тегам переходити на новий рядок*/
+    gap: var(--space-sm); /*Відстань між тегами*/
+    padding: 0; /*прибирає внутрішній відступ списку*/
+    list-style: none; /*прибирає маркери списку*/
+}
+
+/* Оформлення окремого тегу */
+article ul li {
+    background-color: var(--c-bg);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-pill);
+    padding: var(--space-xs) var(--space-sm);
+}
+
+/* Підвал сайту */
+footer {
+    background-color: var(--c-surface);
+    border-top: 1px solid var(--c-border);
+    padding: var(--space-md);
+    margin-top: var(--space-lg);
+    text-align: center; /*вирівнює текст по центру*/
+}
+
+/* Абзаци в підвалі */
+footer p {
+    margin-bottom: var(--space-xs);
+    max-width: 649px; 
+}
+
+/* ============ 5. Допоміжні класи ============ */
+
+/* Приглушений текст */
+.text-muted {
+    color: var(--c-muted);
+}
+
+@media (prefers-reduced-motion: reduce) { /*media правило яке застосовується за певної умови*//*prefers-reduced-motion: reduce браузер повідомляє що користувач віддає перевагу зменшенню анімацій*/
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important; /*майже повністю прибирає тривалість плавних переходів*/
+        animation-duration: .01ms !important; /*майже повністю прибирає тривалість анімацій*/
+    }
+}
+
+.page-layout { /*для <main>*/
+    display: grid; /*робимо елемент Grid-контейнером*/
+    grid-template-columns: 1fr; /*створення колонки шириною на весь доступний простір*/ 
+    grid-template-areas: /*створення іменових областей сітки*/
+        "title"
+        "toolbar"
+        "catalog"
+        "help";
+    gap: var(--space-md); /*відстань між елементами сітки*/
+}
+
+.page-layout h1 {
+    grid-area: title; /*робить заголовок h1 всередині .page-layout і розміщуємо в області title*/
+}
+
+.page-layout .toolbar {
+    grid-area: toolbar; /*панель пошуку та сортування розміщує в області toolbar*/
+}
+
+.page-layout .cards {
+    grid-area: catalog; /*секцію з картками дистрибутивів розміщуємо в області catalog*/
+}
+
+.page-layout aside {
+    grid-area: help; /*блок довідки розміщуємо в області help*/
+}
+
+@media (min-width: 48rem) { /*застосовувати правила якщо ширина екрана становить щонайменше 48rem*/
+    .page-layout { /*повторне вибирання сітки щоб змінити її розташування на широкому екрані*/
+        grid-template-columns: 220px minmax(0, 1fr);
+                grid-template-rows: auto min-content minmax(0, 1fr);
+        grid-template-areas:
+            "title title"
+            "toolbar catalog"
+            "help catalog";
+    }
+}
+
+img { /*всі зображення на сайті*/
+    max-width: 100%; /*не може бути ширшим за свій контейнер*/
+    height: auto; /*висота автоматично змінюється відповідно до ширини*/
+}
+
+.cards article img { /*зображення всередині карток каталогу*/
+    aspect-ratio: 4 / 3; /*співвідношення 4:3*/
+    object-fit: contain; /*заповнює область зображенням*/
+}
+
+p { /*обмеження ширини тексту*/
+    max-width: 65ch; /*обмеження ширини абзацу приблизно 65 символами*/
+}
